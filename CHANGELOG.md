@@ -1,5 +1,33 @@
 # Changelog
 
+## [3.0.5] - 2026-12-04
+
+### Changed
+
+- Update the `@hyperttp/types` dependency requirement to `^0.5.8`.
+- Direct `onRequest` calls now remain synchronous for ineligible requests and newly registered primary flights; only followers return a promise. Synchronous custom-callback failures are returned as rejected promises.
+- The shared follower promise is allocated lazily, only when a non-aborted follower arrives.
+- Plain string-valued header records are checked directly for authentication headers and validity; other `HeadersInit` shapes retain native normalization. Invalid headers bypass deduplication.
+- Anonymous flights reuse one map per plugin instance, while empty authenticated-identity maps are removed after settlement.
+
+### Fixed
+
+- Signal followers attach primary rejection handling before listener registration, remove abort listeners on cancellation and settlement, and propagate response-cloning failures.
+- Request `metadata.skipInflight` now correctly takes precedence over context metadata while preserving enumerable-own-property semantics.
+
+### Added
+
+- Reproducible lifecycle-stage and allocation-sampling benchmarks.
+
+### Tests
+
+- Added explicit Node.js, Bun, Deno, and real headless Chromium test commands plus a sequential fail-fast `test:all` matrix; retained the existing `test` command. The full shared suite runs without runtime skips or Node API polyfills, using `@vitest/browser-playwright@5.1.2` matched to installed Vitest.
+
+### Tooling
+
+- Consolidate test typechecking in root-level `tsconfig.test.json` and remove the nested `tests/tsconfig.json` configuration.
+- Add GitHub Actions quality/build checks and Node.js, Bun, Deno, and Chromium runtime jobs; create a missing `v<version>` tag only after all required jobs succeed on a push to `main`, without replacing existing tags.
+
 ## [3.0.1] - 2026-11-03
 
 - Require `@hyperttp/types@^0.5.0` and validate against the registry declarations.
